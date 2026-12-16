@@ -36,6 +36,36 @@ export const getBookingHold = async (req, res) => {
     }
 }
 
+export const getBookingHoldByEmployeeIdAndDate = async (req, res) => {
+    const { employeeId, dateString } = req.params;
+    try {
+        const bookingHold = await BookingHold.findOne({ employeeId, dateString });
+        if (!bookingHold) {
+            return res.status(404).json({ success: false, message: "Booking hold not found" });
+        }
+        res.status(200).json({ success: true, data: bookingHold });
+    } catch (error) {
+        console.error("Error in Get booking hold by employeeId and date", error.message);
+        res.status(500).json({ success: false, message: "Internal Server Error" });
+    }
+}
+
+export const updateBookingHold = async (req, res) => {
+    const { id } = req.params;
+    const updates = req.body;
+
+    try {
+        const updatedBookingHold = await BookingHold.findByIdAndUpdate(id, updates, { new: true });
+        if (!updatedBookingHold) {
+            return res.status(404).json({ success: false, message: "Booking hold not found" });
+        }
+        res.status(200).json({ success: true, data: updatedBookingHold });
+    } catch (error) {
+        console.error("Error in Update booking hold", error.message);
+        res.status(500).json({ success: false, message: "Internal Server Error" });
+    }
+}
+
 
 export const deleteBookingHold = async (req, res) => {
     const { id } = req.params;

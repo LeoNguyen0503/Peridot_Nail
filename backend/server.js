@@ -6,6 +6,7 @@ import {connectDB} from './config/db.js';
 import employeeRoutes from './routes/employee.routes.js';
 import bookingRoutes from './routes/booking.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import bookingHoldRoutes from './routes/booking-hold.routes.js';
 import {setupWebSocket} from "./websocket.js";
 
 dotenv.config();
@@ -30,6 +31,7 @@ app.use(cors({
 app.use("/api/employees", employeeRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/booking-holds", bookingHoldRoutes);
 
 const server = http.createServer(app);
 setupWebSocket(server);
